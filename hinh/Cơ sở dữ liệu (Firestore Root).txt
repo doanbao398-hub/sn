@@ -1,0 +1,35 @@
+Cơ sở dữ liệu (Firestore Root)
+│
+├── 📁 users (Quản lý tài khoản, phân quyền chủ tiệc và khách mời)
+│    └── 📄 [user_uid]
+│         ├── uid: string
+│         ├── username: string (Tên hiển thị)
+│         ├── role: string (Quyền: "celebrant", "guest", "admin")
+│         └── createdAt: timestamp
+│
+├── 📁 wishes (Quản lý các lá thư trên Cây Nguyện Ước)
+│    └── 📄 [wish_id]
+│         ├── wishId: string
+│         ├── senderId: string (Liên kết với uid của người gửi)
+│         ├── senderName: string (Tên người gửi)
+│         ├── content: string (Nội dung lời chúc)
+│         ├── decorType: string (Kiểu dáng lá thư/hộp quà)
+│         ├── position: map (Tọa độ x: number, y: number trên cây)
+│         ├── isOpened: boolean (Trạng thái đã đọc hay chưa)
+│         └── createdAt: timestamp
+│
+├── 📁 gacha_items (Danh sách các con Pet/Item trong vòng quay)
+│    └── 📄 [item_id]
+│         ├── itemId: string
+│         ├── itemName: string (Tên pet - VD: Hà Mã Hippo)
+│         ├── rarity: string (Độ hiếm - VD: Common, SSR)
+│         ├── dropRate: number (Tỷ lệ rớt)
+│         └── iconUrl: string (Link ảnh hiển thị pet)
+│
+└── 📁 user_inventories (Kho đồ lưu trữ Pet quay được của từng User)
+     └── 📄 [inventory_id]
+          ├── inventoryId: string
+          ├── userId: string (Liên kết với uid của người quay)
+          ├── itemId: string (Liên kết với item_id của pet)
+          ├── quantity: number (Số lượng pet cùng loại)
+          └── unlockedAt: timestamp
